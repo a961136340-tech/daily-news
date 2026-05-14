@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日全球新闻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景图片层 -->
+  <div class="bg-layer">
+    <div class="bg-image active" id="bgA"></div>
+    <div class="bg-image" id="bgB"></div>
+  </div>
+  <div class="bg-overlay"></div>
+
+  <!-- Liquid Glass 光斑装饰 -->
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+
+  <div class="container">
+    <header class="header">
+      <h1>每日全球新闻</h1>
+      <p class="subtitle" id="currentDate"></p>
+      <button class="theme-toggle" id="themeToggle" title="切换日夜模式">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </header>
+
+    <!-- 页面切换导航 -->
+    <nav class="page-nav">
+      <button class="page-tab active" data-page="global">
+        <span class="page-tab-icon">🌐</span>
+        <span>全球新闻</span>
+      </button>
+      <button class="page-tab" data-page="fashion">
+        <span class="page-tab-icon">✦</span>
+        <span>时尚新闻</span>
+      </button>
+    </nav>
+
+    <!-- Filter Tabs (仅全球新闻页显示) -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-tab active" data-filter="all">全部事件</button>
+      <button class="filter-tab" data-filter="politics">政治</button>
+      <button class="filter-tab" data-filter="economics">经济</button>
+      <button class="filter-tab" data-filter="mixed">政经交叉</button>
+      <span class="event-count" id="eventCount"></span>
+    </div>
+
+    <!-- Fashion Filter Tabs (仅时尚页显示) -->
+    <div class="filter-bar fashion-filter" id="fashionFilterBar" style="display:none">
+      <button class="filter-tab active" data-fashion-filter="all">全部时尚</button>
+      <button class="filter-tab" data-fashion-filter="runway">时装秀</button>
+      <button class="filter-tab" data-fashion-filter="brand">品牌动态</button>
+      <button class="filter-tab" data-fashion-filter="trend">潮流趋势</button>
+      <span class="event-count" id="fashionCount"></span>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>正在获取最新新闻...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error" id="error" style="display:none">
+      <p id="errorMsg"></p>
+      <button class="btn" id="retryBtn">重试</button>
+    </div>
+
+    <!-- News List -->
+    <div class="news-list" id="newsList"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>数据来源：<span id="sourceName">演示数据</span> | 更新于 <span id="updateTime"></span></p>
+      <p class="footer-note">事件排序依据全球影响力综合评估，仅供参考</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
